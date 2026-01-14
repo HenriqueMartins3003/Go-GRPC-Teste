@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package todo;
+
+option go_package = "./proto";
+
+message Task {
+    string id =1;
+    string title = 2;
+    bool completed = 3;
+}
+
+message CreateTaskRequest {
+    string title = 1;
+}
+
+message TaskResponse {
+    Task task =1;
+}
+
+service TodoService {
+    // unary RPC: Envia um , recebe um
+    rpc CreateTask(CreateTaskRequest) returns (TaskResponse);
+}
+
